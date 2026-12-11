@@ -1,0 +1,4 @@
+langchain-tavily
+google adk
+google-adk[mcp]
+pathlib

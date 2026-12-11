@@ -2,6 +2,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from google.genai import types
 from google.adk.agents import Agent
 from google.adk.tools import google_search
 from google.adk.tools.agent_tool import AgentTool
@@ -55,7 +56,7 @@ tavily_tool = LangchainTool(
 # --------------------------------
 
 google_search_agent = Agent(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     name="google_search_agent",
     description="Specialist agent for Google Search.",
     instruction="""
@@ -89,7 +90,7 @@ code_agent = Agent(
 # --------------------------------
 
 root_agent = Agent(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     name="root_agent",
     description="A helpful multi-tool AI assistant.",
 
@@ -120,10 +121,10 @@ root_agent = Agent(
         AgentTool(agent=code_agent),
         tavily_tool,
         get_current_time,
-
-    ]
+    ],
     generate_content_config=types.GenerateContentConfig(
-        tool_config=types.ToolConfig
-        (inlcude_server_side_tool_invocations=True),
+        tool_config=types.ToolConfig(
+            include_server_side_tool_invocations=True
+        ),
     )
 )
